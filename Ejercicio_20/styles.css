@@ -1,0 +1,146 @@
+﻿* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Product Sans';
+}
+
+/* 1. LOGIN */
+
+/* Mobile: */
+.login-body {
+    min-height: 100vh;
+    display: flex;
+}
+
+.login-form {
+    width: 100%;
+    min-height: 100vh;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background-color: #f0f0f0;
+}
+
+    .login-form h2 {
+        margin-bottom: 20px;
+        text-align: center;
+    }
+
+    .login-form label {
+        margin-top: 10px;
+        font-weight: bold;
+    }
+
+    .login-form input {
+        padding: 8px;
+        margin-top: 5px;
+    }
+
+    .login-form button {
+        margin-top: 20px;
+        padding: 10px;
+        cursor: pointer;
+    }
+
+/* 2. DASHBOARD  */
+
+.dash-body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+    .dash-body header {
+        background-color: #333;
+        color: white;
+        padding: 15px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+        .dash-body header button {
+            padding: 5px 10px;
+        }
+
+    /* En mobile, solo header, main y footer */
+    .dash-body nav {
+        display: none;
+    }
+
+    .dash-body main {
+        flex: 1;
+        padding: 20px;
+        background-color: #fafafa;
+    }
+
+    .dash-body footer {
+        background-color: #eee;
+        padding: 15px;
+        text-align: center;
+    }
+
+/* 3. VERSIÓN ESCRITORIO  */
+@media (min-width: 768px) {
+    /* Login centrado */
+    .login-body {
+        justify-content: center;
+        align-items: center;
+        background-color: #ddd;
+    }
+
+    .login-form {
+        width: 350px;
+        min-height: auto;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        background-color: #fff;
+    }
+
+    /* Dashboard con Grid */
+    .dash-body {
+        display: grid;
+        grid-template-columns: 200px 1fr;
+        grid-template-rows: auto 1fr auto;
+        grid-template-areas:
+            "header header"
+            "nav    main"
+            "footer footer";
+    }
+
+        .dash-body header {
+            grid-area: header;
+        }
+
+            .dash-body header .btn-toggle {
+                display: none; /* Se oculta el botón en escritorio */
+            }
+
+        .dash-body nav {
+            grid-area: nav;
+            display: flex;
+            flex-direction: column;
+            width: 200px;
+            background-color: #444;
+            padding: 10px;
+        }
+
+            .dash-body nav a {
+                color: white;
+                text-decoration: none;
+                padding: 8px 0;
+            }
+
+        .dash-body main {
+            grid-area: main;
+        }
+
+        .dash-body footer {
+            grid-area: footer;
+        }
+}
