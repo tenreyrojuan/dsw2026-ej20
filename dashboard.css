@@ -1,0 +1,70 @@
+﻿* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    height: 100%;
+}
+
+body {
+    font-family: Calibri;
+    font-size: 1.2rem;
+    min-height: 100%;
+}
+ 
+.grid > * {
+    box-shadow: -1px 1px 7px 0px rgba(0, 0, 0, 0.75);
+    border-radius: 4px;
+    padding: 10px;
+    text-align:center;
+}
+
+.grid {
+    display: grid;
+    gap: 10px;
+    grid-template:
+        "header" 100px
+        "main" auto
+        "footer" 100px;
+}
+
+.header {
+    grid-area: header;
+    background-color: cornflowerblue;
+}
+.menu {
+    grid-area: menu;
+    background-color: palevioletred;
+    display: none;
+}
+.main{
+    grid-area: main;
+    background-color: white;
+}
+.footer {
+    grid-area: footer;
+    background-color: grey;
+}
+
+/* para cdo el ancho de la pantalla tenga como minimo 600px
+   escritorio
+*/
+@media (min-width: 600px) {
+    .grid {
+        background-color: forestgreen;
+        grid-template-columns: 200px auto; 
+        grid-template-rows: 100px auto 100px;
+        grid-template-areas:
+            "header header"
+            "menu   main"
+            "footer footer";
+    }
+    .menu {
+        display: block;
+    }
+    .mobile_menu_button {
+        display: none;
+    }
+}
